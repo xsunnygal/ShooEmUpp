@@ -1,0 +1,23 @@
+# CMake build output and downloaded dependencies
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/compile_commands.json
+/Makefile
+/_deps/
+
+# Local caches and desktop metadata
+/.cache/
+.directory
+
+# Compiled binaries
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.exe

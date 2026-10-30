@@ -1,0 +1,25 @@
+{
+  "languages": {
+    "C++": {
+      "enable_language_server": true,
+      "language_servers": ["clangd", "..."],
+      "completions": {
+        "lsp": true
+      },
+      "show_completions_on_input": true,
+      "show_completion_documentation": true,
+      "auto_signature_help": true,
+      "hover_popover_enabled": true,
+      "inlay_hints": {
+        "enabled": true
+      }
+    }
+  },
+  "lsp": {
+    "clangd": {
+      "binary": {
+        "path": "/usr/bin/clangd"
+      }
+    }
+  }
+}

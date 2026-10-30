@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: build
+
+---
+If:
+  PathMatch: src/.*\.(cpp|cc|cxx|c\+\+|hpp|hh|hxx|h)
+CompileFlags:
+  # GCC defaults to GNU C++20, so CMake can omit -std from its commands.
+  # Make that standard explicit for clangd, whose default is C++17.
+  Add: [-std=gnu++20]
