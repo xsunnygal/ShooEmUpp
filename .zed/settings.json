@@ -2,7 +2,10 @@
   "languages": {
     "C++": {
       "enable_language_server": true,
-      "language_servers": ["clangd", "..."],
+      "language_servers": [
+        "clangd",
+        "..."
+      ],
       "completions": {
         "lsp": true
       },
@@ -18,7 +21,12 @@
   "lsp": {
     "clangd": {
       "binary": {
-        "path": "/usr/bin/clangd"
+        "ignore_system_version": true,
+        "arguments": [
+          "--background-index",
+          "--header-insertion=iwyu",
+          "--all-scopes-completion"
+        ]
       }
     }
   }
