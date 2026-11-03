@@ -1,3 +1,4 @@
+#include "Background.hpp"
 #include "Bullet.hpp"
 #include "Collision.hpp"
 #include "Enemy.hpp"
@@ -49,6 +50,9 @@ int main() {
   // Screen size variables
   const float SCREEN_WIDTH = static_cast<float>(GetScreenWidth());
   const float SCREEN_HEIGHT = static_cast<float>(GetScreenHeight());
+
+  // Create background
+  CreateBackground(SCREEN_WIDTH, SCREEN_HEIGHT);
 
   // Gameplay related variables
   GameState state = GameState::Playing;
@@ -105,6 +109,7 @@ int main() {
         state = GameState::GameOver;
       }
 
+      DrawBackground();
       DrawBullets(bullets);
       DrawEnemies(enemies);
       DrawPlayer(player);

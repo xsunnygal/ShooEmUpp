@@ -16,7 +16,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(raylib)
 
 add_executable(shooemupp src/main.cpp src/Bullet.cpp src/Enemy.cpp
-src/Collision.cpp src/Player.cpp src/SpriteRenderer.cpp)
+src/Collision.cpp src/Player.cpp src/SpriteRenderer.cpp src/Background.cpp)
 
 target_compile_features(shooemupp PRIVATE cxx_std_20)
 
