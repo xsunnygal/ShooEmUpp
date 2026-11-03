@@ -1,14 +1,21 @@
+#include "Collision.hpp"
 #include "Bullet.hpp"
 #include "Enemy.hpp"
 #include <raylib.h>
 
-void ResolveCollisions(std::vector<Enemy> &enemies,
-                       std::vector<Bullet> &bullets) {
+int ResolveCollisions(std::vector<Enemy> &enemies,
+                      std::vector<Bullet> &bullets) {
+  int addingScore = 0;
+
   for (Bullet &bullet : bullets) {
-    Rectangle bulletRect{bullet.x, bullet.y, 5, 5};
+    Rectangle bulletRect{bullet.x, bullet.y, bullet.width, bullet.height};
+
+    if (bullet.destroyed == true) {
+      continue;
+    }
 
     for (Enemy &enemy : enemies) {
-      Rectangle enemyRect{enemy.x, enemy.y, 80, 55};
+      Rectangle enemyRect{enemy.x, enemy.y, enemy.width, enemy.height};
 
       if (CheckCollisionRecs(bulletRect, enemyRect)) {
         bullet.destroyed = true;
@@ -16,8 +23,27 @@ void ResolveCollisions(std::vector<Enemy> &enemies,
 
         if (enemy.health <= 0) {
           enemy.destroyed = true;
+
+          addingScore += 1;
         }
         break;
+      }
+    }
+  }
+
+  return addingScore;
+}
+
+void ResolvePlayerCollisions(Player &player, std::vector<Enemy> &enemies) {
+  Rectangle playerRect{player.x, player.y, player.width, player.height};
+
+  for (Enemy &enemy : enemies) {
+    Rectangle enemyRect{enemy.x, enemy.y, enemy.width, enemy.height};
+
+    if (CheckCollisionRecs(playerRect, enemyRect)) {
+      if (player.iframesTime <= 0) {
+        player.iframesTime = player.totalIframesTime;
+        player.health -= 1;
       }
     }
   }
