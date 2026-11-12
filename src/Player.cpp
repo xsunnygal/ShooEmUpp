@@ -1,4 +1,5 @@
 #include "Player.hpp"
+#include "Bullet.hpp"
 #include "SpriteRenderer.hpp"
 #include <algorithm>
 #include <raylib.h>
@@ -25,11 +26,20 @@ void UpdatePlayer(Player &player, float dt, float screenWidth,
     player.horizontalMovement += 1;
   }
 
-  player.x = std::clamp(player.x, 0.0f, screenWidth - 30);
-  player.y = std::clamp(player.y, 0.0f, screenHeight - 30);
+  player.x =
+      std::clamp(player.x, player.width + 2, screenWidth - player.width - 2);
+  player.y =
+      std::clamp(player.y, player.height + 2, screenHeight - player.height - 2);
 
   if (player.iframesTime > 0) {
     player.iframesTime -= dt;
+  }
+
+  if (player.boosterTime > 0) {
+    player.boosterTime -= dt;
+  } else {
+    player.boosterTime = player.totalBoosterTime;
+    player.boosterSpriteColumn = player.boosterSpriteColumn == 1 ? 0 : 1;
   }
 
   if (player.shootCooldown > 0) {
@@ -56,6 +66,12 @@ void DrawPlayer(Player &player) {
 
   DrawSprite(sheet, player.horizontalMovement, 0, player.x, player.y,
              player.width, player.height);
+
+  const SpriteSheet boostSheet =
+      GrabSprite("Player/Boosters" + std::to_string(player.horizontalMovement));
+
+  DrawSprite(boostSheet, player.boosterSpriteColumn, 0, player.x + 7,
+             player.y + player.height + 5, player.width - 7, player.height - 7);
 }
 
 void CheckBulletInput(std::vector<Bullet> &bullets, Player &player) {
@@ -64,7 +80,7 @@ void CheckBulletInput(std::vector<Bullet> &bullets, Player &player) {
   }
 
   if (IsKeyDown(KEY_SPACE)) {
-    bullets.push_back(Bullet(player.x + 27.5, player.y));
+    SpawnBullet(bullets, player);
 
     player.shootCooldown = player.totalShootCooldown;
   }

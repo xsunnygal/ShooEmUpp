@@ -24,6 +24,8 @@ int ResolveCollisions(std::vector<Enemy> &enemies,
         if (enemy.health <= 0) {
           enemy.destroyed = true;
 
+          // Explosion here
+
           addingScore += 1;
         }
         break;

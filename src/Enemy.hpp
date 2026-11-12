@@ -10,6 +10,10 @@ struct Enemy {
   float width = 70.0f;
   float height = 70.0f;
 
+  int spriteMarker = 3;
+  float spriteChangeTimer = 0.15f;
+  float spriteChangeTimerTotal = 0.15f;
+
   int health = 3;
   bool destroyed = false;
 };

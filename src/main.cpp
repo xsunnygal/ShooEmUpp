@@ -89,6 +89,7 @@ int main() {
       UpdatePlayer(player, dt, SCREEN_WIDTH, SCREEN_HEIGHT);
       UpdateEnemies(enemies, dt, SCREEN_WIDTH, SCREEN_HEIGHT);
       UpdateBullets(bullets, dt);
+      UpdateBackground(dt, SCREEN_HEIGHT);
 
       // Resolve bullet-enemy collisions and update score
       const int toAddScore = ResolveCollisions(enemies, bullets);

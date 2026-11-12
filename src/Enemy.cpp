@@ -15,6 +15,13 @@ void UpdateEnemies(std::vector<Enemy> &enemies, float dt, float screenWidth,
 
   for (Enemy &enemy : enemies) {
     enemy.y += enemy.speed * dt;
+
+    enemy.spriteChangeTimer -= dt;
+    if (enemy.spriteChangeTimer <= 0) {
+      enemy.spriteMarker = (enemy.spriteMarker) + 1;
+      enemy.spriteMarker %= 5;
+      enemy.spriteChangeTimer = enemy.spriteChangeTimerTotal;
+    }
   }
 
   std::erase_if(enemies, [screenHeight](const Enemy &enemy) {
@@ -26,8 +33,7 @@ void DrawEnemies(std::vector<Enemy> &enemies) {
   const SpriteSheet enemySprite = GrabSprite("Enemy/Alan");
 
   for (Enemy &enemy : enemies) {
-    DrawSprite(enemySprite, 3, 0, enemy.x, enemy.y, enemy.width, enemy.height);
-
-    // DrawRectangle(enemy.x, enemy.y, enemy.width, enemy.height, BLUE);
+    DrawSprite(enemySprite, enemy.spriteMarker, 0, enemy.x, enemy.y,
+               enemy.width, enemy.height);
   }
 }

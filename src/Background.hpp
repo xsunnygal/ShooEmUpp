@@ -13,5 +13,5 @@ struct Star {
 };
 
 void CreateBackground(float width, float height);
-void UpdateBackground(float dt);
+void UpdateBackground(float dt, float height);
 void DrawBackground();

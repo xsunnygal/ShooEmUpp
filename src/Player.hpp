@@ -15,6 +15,10 @@ struct Player {
   float iframesTime = 0.0f;      // Time where the player is invulnerable
   float totalIframesTime = 0.8f; // Total time the player is invulnerable for
 
+  int boosterSpriteColumn = 0;
+  float boosterTime = 0.0f;
+  float totalBoosterTime = 0.3f;
+
   float width = 75;
   float height = 75;
 
