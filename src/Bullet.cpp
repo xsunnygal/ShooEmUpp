@@ -16,7 +16,7 @@ void UpdateBullets(std::vector<Bullet> &bullets, float dt) {
   }
 
   std::erase_if(bullets, [](const Bullet &bullet) {
-    return bullet.y <= 0 || bullet.destroyed == true;
+    return bullet.y <= 0 - bullet.height || bullet.destroyed == true;
   });
 }
 
