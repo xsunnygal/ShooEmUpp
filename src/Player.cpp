@@ -2,6 +2,7 @@
 #include "Bullet.hpp"
 #include "SpriteRenderer.hpp"
 #include <algorithm>
+#include <iostream>
 #include <raylib.h>
 
 void UpdatePlayer(Player &player, float dt, float screenWidth,
@@ -54,24 +55,23 @@ void DrawPlayer(Player &player) {
     float ratio = player.iframesTime / player.totalIframesTime;
 
     if (ratio > 0.67) {
-      color = GRAY;
+      color = DARKGRAY;
     } else if (ratio < 0.66 && ratio > 0.34) {
       color = WHITE;
     } else if (ratio < 0.33) {
-      color = GRAY;
+      color = DARKGRAY;
     }
   }
 
   const SpriteSheet sheet = GrabSprite("Player/Player_ship");
-
-  DrawSprite(sheet, player.horizontalMovement, 0, player.x, player.y,
-             player.width, player.height);
-
   const SpriteSheet boostSheet =
       GrabSprite("Player/Boosters" + std::to_string(player.horizontalMovement));
 
+  DrawSprite(sheet, player.horizontalMovement, 0, player.x, player.y,
+             player.width, player.height, color);
+
   DrawSprite(boostSheet, player.boosterSpriteColumn, 0, player.x,
-             player.y + player.height, player.width, player.height);
+             player.y + player.height, player.width, player.height, color);
 }
 
 void CheckBulletInput(std::vector<Bullet> &bullets, Player &player) {

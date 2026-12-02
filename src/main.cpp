@@ -1,6 +1,7 @@
 #include "Background.hpp"
 #include "Bullet.hpp"
 #include "Collision.hpp"
+#include "Effect.hpp"
 #include "Enemy.hpp"
 #include "Player.hpp"
 #include "SpriteAnimator.h"
@@ -61,6 +62,7 @@ int main() {
   Player player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2);
 
   std::vector<Bullet> bullets;
+  std::vector<Effect> effects;
   std::vector<Enemy> enemies;
 
   // Text related variables
@@ -88,14 +90,14 @@ int main() {
       CheckBulletInput(bullets, player);
 
       UpdatePlayer(player, dt, SCREEN_WIDTH, SCREEN_HEIGHT);
-      UpdateEnemies(enemies, dt, SCREEN_WIDTH, SCREEN_HEIGHT);
+      UpdateEnemies(enemies, dt, SCREEN_WIDTH, SCREEN_HEIGHT, score);
       UpdateBullets(bullets, dt);
       UpdateBackground(dt, SCREEN_HEIGHT);
 
       SpriteAnimator::GetAnimator().Update(dt);
 
       // Resolve bullet-enemy collisions and update score
-      const int toAddScore = ResolveCollisions(enemies, bullets);
+      const int toAddScore = ResolveCollisions(enemies, bullets, effects);
       if (toAddScore > 0) {
         score += toAddScore;
 
@@ -113,10 +115,21 @@ int main() {
         state = GameState::GameOver;
       }
 
+      for (const Enemy &enemy : enemies) {
+        if (enemy.y >= SCREEN_HEIGHT) {
+          state = GameState::GameOver;
+        }
+      }
+
       DrawBackground();
       DrawBullets(bullets);
       DrawEnemies(enemies);
       DrawPlayer(player);
+      DrawEffects(effects);
+
+      std::erase_if(effects, [](const Effect &effect) {
+        return effect.animation && effect.animation->animationDone;
+      });
 
     } else if (state == GameState::GameOver) {
       DrawText(gameOverText, (GetScreenWidth() - gameOverTextWidth) / 2,

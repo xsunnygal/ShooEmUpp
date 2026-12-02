@@ -1,11 +1,15 @@
 #include "Collision.hpp"
 #include "Bullet.hpp"
+#include "Effect.hpp"
 #include "Enemy.hpp"
+#include "SpriteRenderer.hpp"
 #include <raylib.h>
 
-int ResolveCollisions(std::vector<Enemy> &enemies,
-                      std::vector<Bullet> &bullets) {
+int ResolveCollisions(std::vector<Enemy> &enemies, std::vector<Bullet> &bullets,
+                      std::vector<Effect> &effects) {
   int addingScore = 0;
+
+  static SpriteSheet explosionSheet = GrabSprite("Effects/Explosion");
 
   for (Bullet &bullet : bullets) {
     Rectangle bulletRect{bullet.x, bullet.y, bullet.width, bullet.height};
@@ -24,7 +28,8 @@ int ResolveCollisions(std::vector<Enemy> &enemies,
         if (enemy.health <= 0) {
           enemy.destroyed = true;
 
-          // Explosion here
+          CreateEffect(effects, explosionSheet, enemy.x, enemy.y, enemy.width,
+                       enemy.height, .11, true);
 
           addingScore += 1;
         }
