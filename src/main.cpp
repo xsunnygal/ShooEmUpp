@@ -3,6 +3,7 @@
 #include "Collision.hpp"
 #include "Enemy.hpp"
 #include "Player.hpp"
+#include "SpriteAnimator.h"
 #include "SpriteRenderer.hpp"
 #include <filesystem>
 #include <raylib.h>
@@ -90,6 +91,8 @@ int main() {
       UpdateEnemies(enemies, dt, SCREEN_WIDTH, SCREEN_HEIGHT);
       UpdateBullets(bullets, dt);
       UpdateBackground(dt, SCREEN_HEIGHT);
+
+      SpriteAnimator::GetAnimator().Update(dt);
 
       // Resolve bullet-enemy collisions and update score
       const int toAddScore = ResolveCollisions(enemies, bullets);

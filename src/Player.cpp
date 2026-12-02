@@ -70,8 +70,8 @@ void DrawPlayer(Player &player) {
   const SpriteSheet boostSheet =
       GrabSprite("Player/Boosters" + std::to_string(player.horizontalMovement));
 
-  DrawSprite(boostSheet, player.boosterSpriteColumn, 0, player.x + 7,
-             player.y + player.height + 5, player.width - 7, player.height - 7);
+  DrawSprite(boostSheet, player.boosterSpriteColumn, 0, player.x,
+             player.y + player.height, player.width, player.height);
 }
 
 void CheckBulletInput(std::vector<Bullet> &bullets, Player &player) {

@@ -1,4 +1,5 @@
 #include "Enemy.hpp"
+#include "SpriteAnimator.h"
 #include "SpriteRenderer.hpp"
 #include <raylib.h>
 
@@ -9,19 +10,19 @@ void UpdateEnemies(std::vector<Enemy> &enemies, float dt, float screenWidth,
   timeToSpawnEnemy -= dt;
 
   if (timeToSpawnEnemy <= 0) {
-    enemies.push_back(Enemy(GetRandomValue(100, screenWidth - 100), 0, 150));
+    Enemy newEnemy = Enemy(GetRandomValue(100, screenWidth - 100), 0, 150);
+    newEnemy.y -= newEnemy.height;
+
+    static const SpriteSheet enemySprite = GrabSprite("Enemy/Alan");
+    newEnemy.animation = SpriteAnimator::GetAnimator().AnimateSprite(
+        enemySprite, 0, 0, 0, 4, 0.11f);
+
+    enemies.push_back(newEnemy);
     timeToSpawnEnemy = 2;
   }
 
   for (Enemy &enemy : enemies) {
     enemy.y += enemy.speed * dt;
-
-    enemy.spriteChangeTimer -= dt;
-    if (enemy.spriteChangeTimer <= 0) {
-      enemy.spriteMarker = (enemy.spriteMarker) + 1;
-      enemy.spriteMarker %= 5;
-      enemy.spriteChangeTimer = enemy.spriteChangeTimerTotal;
-    }
   }
 
   std::erase_if(enemies, [screenHeight](const Enemy &enemy) {
@@ -30,10 +31,12 @@ void UpdateEnemies(std::vector<Enemy> &enemies, float dt, float screenWidth,
 }
 
 void DrawEnemies(std::vector<Enemy> &enemies) {
-  const SpriteSheet enemySprite = GrabSprite("Enemy/Alan");
+  for (const Enemy &enemy : enemies) {
+    if (enemy.animation) {
+      const SpriteAnimation &frame = *enemy.animation;
 
-  for (Enemy &enemy : enemies) {
-    DrawSprite(enemySprite, enemy.spriteMarker, 0, enemy.x, enemy.y,
-               enemy.width, enemy.height);
+      DrawSprite(frame.sheet, frame.col, frame.row, enemy.x, enemy.y,
+                 enemy.width, enemy.height);
+    }
   }
 }
